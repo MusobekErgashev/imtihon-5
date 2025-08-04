@@ -11,9 +11,12 @@ const App = () => {
   const [component, setComponent] = useState(true)
   const [data, setData] = useState([])
   const [isDark, setIsDark] = useState(false)
+  const [loader, setLoader] = useState(false)
   const inputVal = useRef()
 
   useEffect(() => {
+    setLoader(true)
+
     const fetchTodos = async () => {
       const getTodo = await fetch(BaseUrl);
       const response = await getTodo.json()
@@ -21,6 +24,8 @@ const App = () => {
     }
 
     fetchTodos()
+
+    setLoader(false)
   }, [data])
 
   const createTodo = async (e) => {
@@ -31,6 +36,8 @@ const App = () => {
       title: inputTitle,
     }
 
+    setLoader(true)
+
     if (inputTitle) {
       await fetch(BaseUrl, {
         method: "POST",
@@ -40,8 +47,10 @@ const App = () => {
         body: JSON.stringify(dataToSend)
       })
     }
-
+    
     inputVal.current.value = ""
+
+    setLoader(false)
   }
 
   return (
@@ -61,7 +70,7 @@ const App = () => {
         </div>
 
         <form onSubmit={createTodo}>
-          <input type="text" ref={inputVal} />
+          <input type="text" ref={inputVal} className={isDark ? "dark_mode" : ""} />
           <button>
             <img src={addImg} alt="" />
           </button>
@@ -75,6 +84,10 @@ const App = () => {
         <div className="contents">
           {component ? <All data={data} isDark={isDark} /> : <Completed data={data} isDark={isDark} />}
         </div>
+      </div>
+
+      <div className={loader ? "loader_box" : "hide_loader"}>
+        <div className="loader"></div>
       </div>
     </div>
   )

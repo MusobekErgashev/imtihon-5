@@ -1,10 +1,14 @@
 import undoImg from "../assets/undo.png"
+import { useState } from "react"
 
-const Completed = ({ data }) => {
+const Completed = ({ data, isDark }) => {
     const BaseUrl = "https://68902cbd944bf437b594f2d9.mockapi.io/todo/todos"
     const filteredData = data.filter((res) => res.isCompleted === true)
+    const [loader, setLoader] = useState(false)
 
     const removeFromCompleted = (id) => {
+        setLoader(true)
+
         fetch(`${BaseUrl}/${id}`, {
             method: "PUT",
             headers: {
@@ -12,6 +16,8 @@ const Completed = ({ data }) => {
             },
             body: JSON.stringify({ isCompleted: false })
         })
+
+        setLoader(false)
     }
 
     return (
@@ -30,6 +36,9 @@ const Completed = ({ data }) => {
                     })
                 }
             </ul>
+            <div className={loader ? "loader_box" : "hide_loader"}>
+                <div className="loader"></div>
+            </div>
         </div>
     )
 }
