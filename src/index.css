@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style-type: none;
+    scroll-behavior: smooth;
+    font-family: "Nunito", sans-serif;
+    transition: all .2s ease;
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 40px;
+    background-color: white;
+    min-height: 100vh;
+}
+
+.container {
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mode_box {
+    display: flex;
+    border: 1px solid black;
+    align-items: center;
+    border-radius: 30px;
+    padding: 8px 12px;
+    /* background-color: #8F8F8F; */
+    width: max-content;
+    gap: 6px;
+    color: white;
+}
+
+.mode_cont {
+    width: 100%;
+    display: flex;
+    justify-content: end;
+}
+
+.dark_modes {
+    border: 1px solid rgba(255, 255, 255, 0.584);
+}
+
+.modes {
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 4px 6px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.474);
+    transition: all .1s ease;
+}
+
+.modes:hover {
+    box-shadow: 0 2px 5px 0 rgb(255, 255, 255);
+}
+
+.modes img {
+    width: 24px;
+}
+
+.modes p {
+    font-size: 18px;
+}
+
+form {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    height: 60px;
+}
+
+input {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    border: none;
+    border: 2px solid #807f7f32;
+    padding: 12px;
+    font-size: 22px;
+}
+
+form button {
+    cursor: pointer;
+    background-color: #13E328;
+    width: 80px;
+    height: 100%;
+    border: none;
+}
+
+form button img {
+    width: 30px;
+}
+
+.components {
+    width: 100%;
+    gap: 20px;
+    display: flex;
+}
+
+.unstyled_component_btn {
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    flex: 1;
+    border: 2px solid #807f7f32;
+    padding: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #5d5d5d;
+}
+
+.styled_component_btn {
+    background-color: #8F8F8F;
+    border: 2px solid #807f7f32;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    flex: 1;
+    padding: 12px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.list_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 22px;
+    border: 2px solid #807f7f32;
+}
+
+.list_left {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.list_completed {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.list_right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.edit_btn {
+    background-color: #0085FF;
+    cursor: pointer;
+    width: 40px;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.delete_btn {
+    background-color: #FF0000;
+    cursor: pointer;
+    width: 40px;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.list_title {
+    font-size: 24px;
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+.checkbox {
+    /* appearance: none; */
+    transform: scale(3);
+    width: 10px;
+    height: 10px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.dark_mode {
+    background-color: black;
+    color: white;
+}
